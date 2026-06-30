@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moja testowa aplikacja</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:40px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+}
+
+button{
+    padding:10px 20px;
+    margin:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+input{
+    padding:10px;
+    width:250px;
+    font-size:16px;
+}
+
+#powitanie{
+    font-size:20px;
+    color:#1565c0;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.kolor{
+    margin-top:20px;
+}
+
+.stopka{
+    margin-top:40px;
+    color:gray;
+    font-size:14px;
+    text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🚀 Test GitHub Pages</h1>
+
+<h2>Aktualna data i godzina</h2>
+
+<p id="czas"></p>
+
+<hr>
+
+<h2>Licznik kliknięć</h2>
+
+<p>Kliknięto: <span id="licznik">0</span> razy</p>
+
+<button onclick="kliknij()">Kliknij mnie</button>
+
+<hr>
+
+<h2>Powitanie</h2>
+
+<input type="text" id="imie" placeholder="Wpisz swoje imię">
+
+<button onclick="powitaj()">Przywitaj</button>
+
+<p id="powitanie"></p>
+
+<hr>
+
+<h2>Zmiana koloru tła</h2>
+
+<div class="kolor">
+
+<button onclick="kolor('white')">Biały</button>
+
+<button onclick="kolor('#dcedc8')">Zielony</button>
+
+<button onclick="kolor('#bbdefb')">Niebieski</button>
+
+<button onclick="kolor('#ffe0b2')">Pomarańczowy</button>
+
+<button onclick="kolor('#f8bbd0')">Różowy</button>
+
+</div>
+
+<div class="stopka">
+To jest przykładowa aplikacja HTML uruchomiona z GitHub Pages.
+</div>
+
+</div>
+
+<script>
+
+function pokazCzas(){
+    const teraz = new Date();
+    document.getElementById("czas").innerHTML =
+        teraz.toLocaleString("pl-PL");
+}
+
+setInterval(pokazCzas,1000);
+pokazCzas();
+
+let liczbaKlikniec = 0;
+
+function kliknij(){
+    liczbaKlikniec++;
+    document.getElementById("licznik").innerHTML = liczbaKlikniec;
+}
+
+function powitaj(){
+
+    let imie = document.getElementById("imie").value;
+
+    if(imie===""){
+        alert("Najpierw wpisz swoje imię.");
+        return;
+    }
+
+    document.getElementById("powitanie").innerHTML =
+    "Witaj " + imie + "! 👋";
+}
+
+function kolor(k){
+    document.body.style.background = k;
+}
+
+</script>
+
+</body>
+</html>
